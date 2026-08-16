@@ -42,10 +42,10 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wx38d8faffac4d34d2",
+        "appid" : "wx2faa7eeebf7aa5a5",
         "setting" : {
             "urlCheck" : true,
-            "checkSiteMap": false
+            "checkSiteMap" : false
         }
     }
 }
