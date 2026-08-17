@@ -46,7 +46,16 @@
     data() {
       return {
         // 这是轮播图的数据列表
-        swiperList: [],
+        swiperList: [{
+          image_src: '/static/banners/banner1.png',
+          goods_id: 1
+        }, {
+          image_src: '/static/banners/banner2.png',
+          goods_id: 2
+        }, {
+          image_src: '/static/banners/banner3.png',
+          goods_id: 3
+        }],
         // 分类导航的数据列表
         navList: [],
         // 楼层的数据
