@@ -1,5 +1,10 @@
 <template>
   <view>
+    <!-- 搜索组件 -->
+    <view class="search-box">
+      <my-search @click="gotoSearch"></my-search>
+    </view>
+
     <!-- 轮播图的区域 -->
     <swiper :indicator-dots="true" :autoplay="true" :interval="3000" :duration="1000" :circular="true">
       <swiper-item v-for="(item, i) in swiperList" :key="i">
@@ -46,16 +51,7 @@
     data() {
       return {
         // 这是轮播图的数据列表
-        swiperList: [{
-          image_src: '/static/banners/banner1.png',
-          goods_id: 1
-        }, {
-          image_src: '/static/banners/banner2.png',
-          goods_id: 2
-        }, {
-          image_src: '/static/banners/banner3.png',
-          goods_id: 3
-        }],
+        swiperList: [],
         // 分类导航的数据列表
         navList: [],
         // 楼层的数据
@@ -100,6 +96,11 @@
           })
         })
         this.floorList = res.message
+      },
+      gotoSearch() {
+        uni.navigateTo({
+          url: '/subpkg/search/search'
+        })
       }
     }
   }
@@ -141,5 +142,13 @@
   .floor-img-box {
     display: flex;
     padding-left: 10rpx;
+  }
+  
+  .search-box {
+    //设置效果吸顶
+    position: sticky;
+    top: 0;
+    //设置吸顶的位置
+    z-index: 999;
   }
 </style>
