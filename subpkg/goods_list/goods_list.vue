@@ -56,8 +56,10 @@
       }
     },
     onReachBottom() {
+      //没有下面的数据 停止请求
       if (this.queryObj.pagenum * this.queryObj.pagesize >= this.total) return uni.$showMsg('数据加载完毕!')
 
+     //开启节流阀 如果在请求别的数据 就不能发送请求
       if (this.isloading) return
 
       // 让页码值自增+1
@@ -71,7 +73,7 @@
       this.isloading = false
       this.goodsList = []
 
-      // 重新发起数据请求
+      // 重新发起数据请求 发起回调函数
       this.getGoodsList(() => uni.stopPullDownRefresh())
     }
   }
