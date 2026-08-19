@@ -17,9 +17,11 @@
     "pages": [{
       "path": "goods_detail/goods_detail",
       "style": {}
-    }    ,{
+    },{
                     "path" : "goods_list/goods_list",
-                    "style" : {}
+                    "style" : {
+                      "onReachBottomDistance": 150
+                    }
                 },
                 {
                   "path": "search/search",
