@@ -33,7 +33,10 @@
 </template>
 
 <script>
+import badgeMix from '@/mixins/tabbar-badge.js'
+
   export default {
+    mixins: [badgeMix],
     data() {
       return {
         // 当前设备可用的高度
@@ -55,7 +58,7 @@
       // 获取分类列表的数据
       async getCateList() {
         const { data: res } = await uni.$http.get('/api/public/v1/categories')
-        if (res.meta.status !== 200) return uni.$showMsg()
+        if (!res || res.meta.status !== 200) return uni.$showMsg()
         this.cateList = res.message
 
         // 为二级分类赋值

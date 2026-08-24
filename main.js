@@ -1,14 +1,13 @@
 import Vue from 'vue'
 import App from './App'
-// import store from '@/store/store.js'
+import store from '@/store/store.js'
 
 // 导入网络请求的包
 import { $http } from '@escook/request-miniprogram'
-
 uni.$http = $http
 
 // 请求的根路径
-$http.baseUrl = 'https://www.uinav.com'
+$http.baseUrl = 'https://api-hmugo-web.itheima.net'
 
 // 请求拦截器
 $http.beforeRequest = function(options) {

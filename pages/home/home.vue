@@ -47,7 +47,10 @@
 </template>
 
 <script>
-  export default {
+ import badgeMix from '@/mixins/tabbar-badge.js'
+ 
+   export default {
+    mixins: [badgeMix],
     data() {
       return {
         // 这是轮播图的数据列表
@@ -67,14 +70,14 @@
     methods: {
       async getSwiperList() {
         const { data: res } = await uni.$http.get('/api/public/v1/home/swiperdata')
-        // 请求失败
-        if (res.meta.status !== 200) return uni.$showMsg()
+        // 请求失败（res 为空或 status 非 200 时，说明请求出错）
+        if (!res || res.meta.status !== 200) return uni.$showMsg()
 
         this.swiperList = res.message
       },
       async getNavList() {
         const { data: res } = await uni.$http.get('/api/public/v1/home/catitems')
-        if (res.meta.status !== 200) return uni.$showMsg()
+        if (!res || res.meta.status !== 200) return uni.$showMsg()
         this.navList = res.message
       },
       navClickHandler(item) {
@@ -87,7 +90,7 @@
       // 获取首页楼层数据的方法
       async getFloorList() {
         const { data: res } = await uni.$http.get('/api/public/v1/home/floordata')
-        if (res.meta.status !== 200) return uni.$showMsg()
+        if (!res || res.meta.status !== 200) return uni.$showMsg()
 
         // 对数据进行处理
         res.message.forEach(floor => {

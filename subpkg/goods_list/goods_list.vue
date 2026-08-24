@@ -44,7 +44,7 @@
         // 关闭节流阀
         this.isloading = false
         cb && cb()
-        if (res.meta.status !== 200) return uni.$showMsg()
+        if (!res || res.meta.status !== 200) return uni.$showMsg()
 
         this.goodsList = [...this.goodsList, ...res.message.goods]
         this.total = res.message.total

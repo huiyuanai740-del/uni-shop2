@@ -41,11 +41,24 @@
         }
     },
     "quickapp" : {},
-    "mp-weixin" : {
-        "appid" : "wx2faa7eeebf7aa5a5",
-        "setting" : {
-            "urlCheck" : true,
-            "checkSiteMap" : false
+    "mp-weixin": {
+        "libVersion": "2.25.0",
+        "appid": "wx2faa7eeebf7aa5a5",
+        "setting": {
+            "urlCheck": true,
+            "checkSiteMap": false
+        },
+        "requiredPrivateInfos": ["chooseAddress"],
+        "permission": {
+            "scope.userLocation": {
+                "desc": "你的位置信息将用于小程序位置接口的效果展示"
+            },
+            "scope.address": {
+                "desc": "用于获取您的收货地址"
+            }
+        },
+        "unipush": {
+            "enable": false
         }
     }
 }

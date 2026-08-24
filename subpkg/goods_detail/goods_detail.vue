@@ -35,7 +35,7 @@
 </template>
 
 <script>
-  // import { mapState, mapMutations, mapGetters } from 'vuex'
+  import { mapState, mapMutations, mapGetters } from 'vuex'
 
   export default {
     computed: {
@@ -93,7 +93,7 @@
       ...mapMutations('m_cart', ['addToCart']),
       async getGoodsDetail(goods_id) {
         const { data: res } = await uni.$http.get('/api/public/v1/goods/detail', { goods_id })
-        if (res.meta.status !== 200) return uni.$showMsg()
+        if (!res || res.meta.status !== 200) return uni.$showMsg()
 
         res.message.goods_introduce = res.message.goods_introduce.replace(/<img /g, '<img style="display:block;" ').replace(/webp/g, 'jpg')
 
